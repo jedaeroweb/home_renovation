@@ -1,5 +1,5 @@
 class DeletionRequestsController < ApplicationController
-  before_action :set_deletion_request, only: [:show, :edit, :update, :destroy]
+  before_action :set_deletion_request, only: [:show]
 
   # GET /deletion_requests/1
   # GET /deletion_requests/1.json

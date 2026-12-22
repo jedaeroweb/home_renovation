@@ -40,53 +40,36 @@
     </div>
   </div>
   </section>
-  <div class="container">
-    <div class="row">
-      <div class="col-12 col-md-6">
-        <dl class="dl-horizontal">
-          <dt>주소</dt>
-          <dd>경기도 수원시</dd>
-          <dt>사업자등록번호</dt>
-          <dd>670-31-01025 <%=link_to '사업자정보확인','https://www.ftc.go.kr/bizCommPop.do?wrkr_no=670-31-01025',:target => '_blank' %></dd>
-          <dt>회사</dt>
-          <dd><%=t(:company) %></dd>
-        </dl>
-        <address class="col-12 col-lg-9">
-          <a href="https://www.jedaeroweb.co.kr" target="_blank"><%=t(:jedaeroweb) %></a>
-          &nbsp;&nbsp; CopyLeft. 2020, jedaeroweb. All wrongs reserved.</address>
-      </div>
-      <div class="col-12 col-md-6 d-none d-xl-block">
-        <dl class="dl-horizontal">
-          <dt>Tel</dt>
-          <dd><%=link_to '031-문의-문의','tel://031-문의-문의' %></dd>
-          <dt>E-mail</dt>
-          <dd><%=link_to 'cs@jedaeroweb.co.kr','mail://cs@jedaeroweb.co.kr' %></dd>
-        </dl>
-      </div>
-      <div class="col-12 col-lg-3 dropdown">
-        <%= link_to '#', { class: 'dropdown-toggle',role:"button",'data-bs-toggle': "dropdown",'aria-expanded':"false"} do %>
-          테마설정
-        <% end %>
-        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme-text">
-          <li>
-            <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
-              밝은
-            </button>
-          </li>
-          <li>
-            <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
-              어두운
-            </button>
-          </li>
-          <li>
-            <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
-              자동
-            </button>
-          </li>
-        </ul>
-      </div>
+  <div class="container footer-bottom">
+    <%# 왼쪽: 테마 전환 버튼 (좁은 화면에서는 가운데 정렬) %>
+    <div class="footer-controls">
+      <button type="button" class="footer-theme-toggle" data-theme-toggle
+              aria-label="<%= t(:theme_toggle) %>" title="<%= t(:theme_toggle) %>">
+        <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+    </div>
+
+    <%# 오른쪽: 사업자 정보 %>
+    <div class="footer-info">
+      <dl>
+        <dt>주소</dt>
+        <dd>경기도 수원시</dd>
+        <dt>사업자등록번호</dt>
+        <dd>670-31-01025 <%=link_to '사업자정보확인','https://www.ftc.go.kr/bizCommPop.do?wrkr_no=670-31-01025',:target => '_blank' %></dd>
+        <dt>회사</dt>
+        <dd><%=t(:company) %></dd>
+      </dl>
+      <dl class="d-none d-xl-flex">
+        <dt>Tel</dt>
+        <dd><%=link_to '031-문의-문의','tel://031-문의-문의' %></dd>
+        <dt>E-mail</dt>
+        <dd><%=link_to 'cs@jedaeroweb.co.kr','mail://cs@jedaeroweb.co.kr' %></dd>
+      </dl>
+      <address>
+        <a href="https://www.jedaeroweb.co.kr" target="_blank"><%=t(:jedaeroweb) %></a>
+        &nbsp;&nbsp; CopyLeft. 2020, jedaeroweb. All wrongs reserved.
+      </address>
     </div>
   </div>
 </footer>
-
-

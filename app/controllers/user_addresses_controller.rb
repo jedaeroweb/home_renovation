@@ -1,5 +1,5 @@
 class UserAddressesController < ApplicationController
-  before_action :set_user_address, only: [:show, :edit, :update, :destroy]
+  before_action :set_user_address, only: [:edit, :update, :destroy]
 
 
   # GET /user_addresses/new

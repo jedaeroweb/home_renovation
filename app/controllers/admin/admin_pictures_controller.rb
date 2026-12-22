@@ -1,5 +1,5 @@
 class Admin::AdminPicturesController < Admin::AdminController
-  before_action :set_admin_picture, only: [:show, :edit, :update, :destroy]
+  before_action :set_admin_picture, only: [:show]
 
   def layout
     if params[:popup].present?

@@ -1,6 +1,6 @@
 class ReviewsController < ApplicationController
   impressionist :actions => [:show]
-  before_action :set_review, only: [:show, :edit, :update, :destroy]
+  before_action :set_review, only: [:show]
 
   # GET /reviews
   # GET /reviews.json

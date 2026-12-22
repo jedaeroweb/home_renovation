@@ -253,6 +253,11 @@ header nav ul.nav li.sl-dropdown {
 main section h2.text-center {font-size: 140%;margin-bottom:1em}
 main section nav ul.nav {margin-bottom:1.5em}
 
+// 내용이 적어도 푸터가 항상 화면 맨 아래에 붙도록 본문(#mom)이 남는 높이를 채운다
+.site-body {display:flex;flex-direction:column;height:auto;min-height:100vh;min-height:100dvh}
+.site-body > #mom {flex:1 0 auto}
+.site-body > footer {flex-shrink:0}
+
 footer {position:relative;padding-top:2em}
 footer h3 {text-transform: uppercase;color:#666}
 footer nav ul {margin:0.5em 0;padding: 0.5em 0;list-style: none}
@@ -279,6 +284,32 @@ footer  dd, footer  dt {
 }
 footer  dt {
   display:block;height:1px;width:1px;text-indent: -9999px;
+}
+
+// 푸터 하단: 왼쪽 테마 버튼 / 오른쪽 사업자 정보 (좁은 화면에서는 세로로 가운데 정렬)
+.footer-bottom {display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1rem;padding-top:1.25rem;padding-bottom:1.25rem}
+.footer-info {font-size:14px;line-height:1.7;text-align:center}
+.footer-info dl {display:flex;flex-wrap:wrap;justify-content:center;gap:0 1rem;margin:0}
+.footer-info dt {position:absolute;overflow:hidden}
+.footer-info dd::after {content:none}
+.footer-info address {margin:0;line-height:inherit;text-align:inherit}
+
+.footer-theme-toggle {
+  display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;
+  border:1px solid var(--bs-border-color);background-color:var(--bs-body-bg);color:var(--bs-emphasis-color);
+  box-shadow:0 1px 2px rgba(0,0,0,.06);transition:background-color .15s, border-color .15s;
+  &:hover {background-color:var(--bs-tertiary-bg)}
+  &:focus-visible {outline:2px solid var(--bs-link-color);outline-offset:2px}
+}
+.theme-icon-sun {display:none;color:#facc15}
+.theme-icon-moon {color:#334155}
+[data-bs-theme="dark"] .theme-icon-sun {display:block}
+[data-bs-theme="dark"] .theme-icon-moon {display:none}
+
+@media (min-width: 992px) {
+  .footer-bottom {flex-direction:row}
+  .footer-info {text-align:right}
+  .footer-info dl {justify-content:flex-end}
 }
 
 .top-border {
@@ -597,8 +628,8 @@ aside nav ul li a:hover{text-decoration: none}
   header {height: 9em;z-index:8}
   header nav li a {font-size:18px}
   #top-user-menu {display:none}
-  #mom {padding-top:0;padding-bottom:0;margin-top:-9em;min-height:100vh;margin-bottom:-25em}
-  #main {padding-top:9em;padding-bottom:25em}
+  #mom {padding-top:0;padding-bottom:0;margin-top:-9em}
+  #main {padding-top:9em}
   #add-ad-default .control-label {width:100px;}
   #add-ad-default .form-control {display:inline;width: auto}
 
@@ -609,7 +640,6 @@ aside nav ul li a:hover{text-decoration: none}
   #slides figure img {height:270px}
   header nav {margin-left: auto; margin-right: auto}
   main {font-size:0.9rem}
-  footer {height:25em}
 
 }
 
