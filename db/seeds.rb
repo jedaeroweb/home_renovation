@@ -1122,6 +1122,3 @@ ServiceTime.create!(id: 2, title:'오후 14:00 ~ 17:30', time: 3)
 ServiceTime.create!(id: 3, title:'저녁 18:30 ~ 21:00', time: 3)
 ServiceTime.create!(id: 4, title:'종일 08:00 ~ 17:00', time: 6)
 ServiceTime.create!(id: 5, title:'아무때나 3시간', time: 3)
-
-
-Setting.create!(scroll_title: '실시간 전문가, 업체, 건축업자 호출 게시판 / 누구나 호출 할 수 있습니다....')
