@@ -12,6 +12,9 @@
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <% if adsense? %>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<%= AdsenseHelper::ADSENSE_CLIENT %>" crossorigin="anonymous"></script>
+  <% end %>
 </head>
 <body>
   <%= render :partial => 'layouts/header' %>
@@ -19,6 +22,7 @@
         <div id="main">
           <div class="sub-main">
             <div class="container">
+              <%= render 'layouts/ad' if adsense_below_header? %>
               <%= render :partial => 'layouts/notice', :locals=>{ :notice=>notice,:alert=>alert} %>
             </div>
             <%= yield %>

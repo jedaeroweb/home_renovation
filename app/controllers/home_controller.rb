@@ -4,9 +4,6 @@ class HomeController < ApplicationController
 
     condition = { enable: true }
 
-    @slide_count = Slide.where(enable: true).count
-    @slides = Slide.where(enable: true).page(0).per(10).order('id desc')
-
     @speciality_slide_count = Speciality.where(slide_show:true, enable: true).where.not( speciality_pictures_count: 0).count
     @speciality_slides = Speciality.where(slide_show:true, enable: true).where.not( speciality_pictures_count: 0).page(0).per(100).order('id desc')
 

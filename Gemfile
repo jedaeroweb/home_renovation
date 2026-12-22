@@ -47,6 +47,7 @@ gem 'rmagick'
 gem 'sitemap_generator'
 gem 'meta-tags'
 gem 'gretel'
+gem "json", "~> 2.7"
 gem 'nokogiri', '>= 1.14.3'
 gem 'impressionist'
 gem 'i18n-js'
