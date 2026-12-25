@@ -1,0 +1,5 @@
+<% scope = 'authentication.mailer.confirmation_instructions' %>
+<p><%= t(:greeting, scope: scope, recipient: @user.unconfirmed_email.presence || @user.email) %></p>
+
+<p><%= t(:instruction, scope: scope) %></p>
+<p><%= link_to t(:action, scope: scope), user_confirmation_url(confirmation_token: @user.confirmation_token) %></p>
