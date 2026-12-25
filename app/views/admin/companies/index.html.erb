@@ -79,7 +79,7 @@
               <td class="text-right"><%=company.biddings_count %></td>
               <td class="text-right"><%=company.reviews_count %></td>
               <td class="text-right"><%=company.products_count  %></td>
-              <td class="text-right"><%= company.impressionist_count(:filter => :ip_address) %></td>
+              <td class="text-right"><%= company.view_count %></td>
               <td class="text-right">
                 <% unless company.company_pictures_count.zero? %><%=image_tag company.company_pictures[0].picture.small_thumb.url,class: "rounded-circle" %><% else %><%=t(:not_insert) %><% end %>
               </td>

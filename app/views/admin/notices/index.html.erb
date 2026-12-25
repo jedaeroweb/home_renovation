@@ -49,7 +49,7 @@
                   <%= t(:not_insert) %>
                 <% end %>
               </td>
-              <td class="text-right"><%= notice.impressionist_count(:filter => :ip_address) %></td>
+              <td class="text-right"><%= notice.view_count %></td>
               <td class="text-right"><%= I18n.l notice.created_at.to_date, :format => :long %></td>
               <% if can?(:update, notice) or can?(:delete, notice) %>
                 <td class="text-right">

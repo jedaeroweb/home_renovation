@@ -1,5 +1,5 @@
 class Company < ApplicationRecord
-  is_impressionable
+  include Impressionable
   has_rich_text :content
 
   belongs_to :user, counter_cache: true

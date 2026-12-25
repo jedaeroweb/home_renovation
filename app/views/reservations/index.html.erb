@@ -31,7 +31,7 @@
             <% @notices.each do |notice| %>
               <tr>
                 <td><%= link_to notice.title, notice %></td>
-                <td class="text-right"><%= notice.impressionist_count(:filter => :ip_address) %></td>
+                <td class="text-right"><%= notice.view_count %></td>
                 <td class="text-right text-secondary"><%= I18n.l notice.created_at.to_date, :format => :long %></td>
               </tr>
             <% end %>

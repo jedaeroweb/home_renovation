@@ -1,54 +1,17 @@
-module OmniauthAttributesConcern extend ActiveSupport::Concern
-module ClassMethods
+module OmniauthAttributesConcern
+  extend ActiveSupport::Concern
 
-  def naver params
-    (params['info']['email'] = "dummy#{SecureRandom.hex(10)}@dummy.com") if params['info']['email'].blank?
-    attributes = {
-      email: params['info']['email'],
-      name: params['info']['name'],
-      password: Devise.friendly_token,
-    }
-    create(attributes)
+  class_methods do
+    # SNS 에서 받은 이메일은 이미 확인된 것으로 보고 인증 메일을 보내지 않는다.
+    def create_from_omniauth(params)
+      user = new(
+        email: params['info']['email'].presence || "dummy#{SecureRandom.hex(10)}@dummy.com",
+        name: params['info']['name'],
+        password: SecureRandom.base58(24)
+      )
+      user.skip_confirmation!
+      user.save
+      user
+    end
   end
-
-  def facebook params
-    (params['info']['email'] = "dummy#{SecureRandom.hex(10)}@dummy.com") if params['info']['email'].blank?
-    attributes = {
-      email: params['info']['email'],
-      name: params['info']['name'],
-      password: Devise.friendly_token,
-    }
-    create(attributes)
-  end
-
-  def twitter params
-    (params['info']['email'] = "dummy#{SecureRandom.hex(10)}@dummy.com") if params['info']['email'].blank?
-    attributes = {
-      email: params['info']['email'],
-      name: params['info']['name'],
-      password: Devise.friendly_token,
-    }
-    create(attributes)
-  end
-
-  def google_oauth2 params
-    (params['info']['email'] = "dummy#{SecureRandom.hex(10)}@dummy.com") if params['info']['email'].blank?
-    attributes = {
-      email: params['info']['email'],
-      name: params['info']['name'],
-      password: Devise.friendly_token,
-    }
-    create(attributes)
-  end
-
-  def apple params
-    (params['info']['email'] = "dummy#{SecureRandom.hex(10)}@dummy.com") if params['info']['email'].blank?
-    attributes = {
-      email: params['info']['email'],
-      name: params['info']['name'],
-      password: Devise.friendly_token,
-    }
-    create(attributes)
-  end
-end
 end

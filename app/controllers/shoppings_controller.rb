@@ -1,4 +1,5 @@
 class ShoppingsController < ApplicationController
+  track_impressions type: 'Product'
   before_action :set_product, only: [:show]
 
   # GET /shoppings

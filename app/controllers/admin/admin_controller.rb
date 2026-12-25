@@ -6,23 +6,11 @@ class Admin::AdminController < ApplicationController
     @current_ability ||= AdminAbility.new(current_admin)
   end
 
-  def resource_name
-    :admin
-  end
-
-  def resource
-    @resource ||= Admin.new
-  end
-
-  def devise_mapping
-    @devise_mapping ||= Devise.mappings[:admin]
-  end
-
   rescue_from CanCan::AccessDenied do |_exception|
     if current_admin
       render file: "#{Rails.root}/public/403.html", status: 403, layout: false
     else
-      redirect_to new_admin_session_path
+      redirect_to new_admin_session_path, alert: (t('authentication.failure.timeout') if admin_session_timed_out?)
     end
   end
 

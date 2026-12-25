@@ -1,5 +1,5 @@
 class CompaniesController < ApplicationController
-  impressionist :actions => [:show]
+  track_impressions
   load_and_authorize_resource  except: [:index, :show]
   before_action :set_company, only: [:show, :edit, :update, :destroy]
   before_action :set_speciality, only: [:index, :show]

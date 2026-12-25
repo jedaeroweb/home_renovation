@@ -31,7 +31,7 @@
                 <figure class="figure">
                 <%= image_tag blog.blog_picture.picture.small_thumb.url, width:50, height:50,class: 'figure-img img-fluid rounded'  %>
               </figure></td>
-              <td class="text-right"><%= blog.impressionist_count(:filter => :ip_address) %></td>
+              <td class="text-right"><%= blog.view_count %></td>
               <td class="text-right text-secondary"><%= I18n.l blog.created_at.to_date, :format => :long %></td>
             </tr>
           <% end %>

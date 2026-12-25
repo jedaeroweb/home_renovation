@@ -1,5 +1,5 @@
 class ReviewsController < ApplicationController
-  impressionist :actions => [:show]
+  track_impressions
   before_action :set_review, only: [:show]
 
   # GET /reviews

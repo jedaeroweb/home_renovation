@@ -1,16 +1,29 @@
-class Users::SessionsController < Devise::SessionsController
+class Users::SessionsController < ApplicationController
   layout 'user/login'
 
-  def after_sign_in_path_for()
+  before_action :redirect_signed_in_user, only: [:new, :create]
+  rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_user_session_path, alert: t('authentication.failure.rate_limited') }
 
+  def new
+    @user = User.new
   end
 
-  def after_sign_in_path_for(_resource)
-    unless current_user.companies_count.zero?
-        company=Company.where(user_id: current_user, enable: true).order('basic desc, id desc').first
-        session[:company_id] = company.id
-    end
+  def create
+    credentials = params.require(:user).permit(:email, :password, :remember_me)
+    user = User.authenticate_by(email: credentials[:email].to_s, password: credentials[:password].to_s)
 
-    session['user_return_to'] || root_path
+    if user&.confirmed?
+      sign_in_user(user, remember: credentials[:remember_me] == '1')
+      redirect_to after_sign_in_path, notice: t('authentication.sessions.signed_in'), status: :see_other
+    else
+      @user = User.new(email: credentials[:email], remember_me: credentials[:remember_me])
+      flash.now[:alert] = t(user ? :unconfirmed : :invalid, scope: 'authentication.failure')
+      render :new, status: :unprocessable_content
+    end
+  end
+
+  def destroy
+    sign_out_all
+    redirect_to root_path, notice: t('authentication.sessions.signed_out'), status: :see_other
   end
 end

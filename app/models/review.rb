@@ -1,5 +1,5 @@
 class Review < ApplicationRecord
-  is_impressionable
+  include Impressionable
   validates_presence_of :title
   belongs_to :bidding, counter_cache: true
   has_one :company, :through => :bidding

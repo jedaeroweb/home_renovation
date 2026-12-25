@@ -1,5 +1,5 @@
 class RequestsController < ApplicationController
-  impressionist :actions => [:show]
+  track_impressions
   load_and_authorize_resource  except: [:index, :show]
   before_action :set_request, only: [:show, :edit, :update, :destroy]
 

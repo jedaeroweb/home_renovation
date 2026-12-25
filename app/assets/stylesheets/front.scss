@@ -399,12 +399,69 @@ aside nav ul li a:hover{text-decoration: none}
 .login-box {margin:3rem auto}
 #sl_login_form {margin-top:10px }
 
+/* 로그인, 회원가입, 비밀번호 찾기, 인증 메일 */
+.auth-box {
+  max-width:440px;
+  margin:2.5rem auto;
+  padding:2rem;
+  background-color:var(--bs-body-bg);
+  border:1px solid var(--bs-border-color);
+  border-radius:12px;
+
+  h2 {margin-bottom:1.5rem;font-size:1.5rem;font-weight:bold;text-align:center}
+  h3 {margin-bottom:1rem;font-size:1rem;font-weight:bold}
+  fieldset + fieldset {margin-top:.5rem;padding-top:1.5rem;border-top:1px solid var(--bs-border-color)}
+  .alert p {margin-bottom:0}
+  .form-control {font-size:1rem;min-height:3rem}
+  .form-control[type=file] {padding-top:.7rem;padding-bottom:.7rem}
+  .form-control[type=file]::file-selector-button {margin-top:-.7rem;margin-bottom:-.7rem;padding-top:.7rem;padding-bottom:.7rem}
+  .form-control:focus {border-color:$point-color;box-shadow:0 0 0 .2rem rgba($point-color,.25)}
+  .form-check-input:checked {background-color:$point-color;border-color:$point-color}
+  .btn-primary {
+    --bs-btn-bg:#{$point-color};
+    --bs-btn-border-color:#{$point-color};
+    --bs-btn-hover-bg:#b30d3f;
+    --bs-btn-hover-border-color:#b30d3f;
+    --bs-btn-active-bg:#990b36;
+    --bs-btn-active-border-color:#990b36;
+    --bs-btn-focus-shadow-rgb:214,16,75;
+    font-size:1.1rem;
+    min-height:3rem;
+  }
+}
+.auth-box-wide {max-width:560px}
+.auth-field {
+  margin-bottom:1.25rem;
+  label {display:block;margin-bottom:.4rem;font-size:.95rem}
+}
+.auth-options {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin-bottom:1.25rem;font-size:.95rem}
+.auth-divider {
+  display:flex;align-items:center;gap:1rem;margin:1.75rem 0 1.25rem;color:var(--bs-secondary-color);font-size:.9rem;
+  &:before, &:after {content:'';flex:1;border-top:1px solid var(--bs-border-color)}
+}
+.auth-sns {
+  text-align:center;
+  p {margin-bottom:1rem}
+  .auth-sns-buttons {display:flex;justify-content:center;gap:1rem}
+  button {float:none;margin:0;padding:0;width:52px;height:52px;overflow:hidden;border:1px solid var(--bs-border-color);background-size:26px 26px;background-repeat:no-repeat;background-position:center}
+  button:hover {opacity:.85}
+  button:focus-visible {outline:3px solid $point-color;outline-offset:2px}
+  .facebook-b-icon {background-size:auto 28px}
+  .twitter-b-icon {background-size:28px auto}
+  .apple-b-icon {background-size:auto 40px}
+}
+.auth-links {
+  margin-top:1.75rem;text-align:center;font-size:.95rem;
+  p {margin-bottom:.4rem}
+  a {font-weight:bold}
+}
+
 
 
 .kakao-b-icon,.naver-b-icon,.google-b-icon,.apple-b-icon,.facebook-b-icon,.twitter-b-icon {float:left;width:60px;height:60px;border-radius:35px;display:block;line-height:60px;text-align:center}
 .kakao-b-icon {
   text-indent:-9999px;
-  background-image:image-url('btn_kakao.png');
+  background-image:url('btn_kakao.png');
   background-position:center center;
   background-repeat: no-repeat;
   background-color:#fee500;
@@ -412,13 +469,13 @@ aside nav ul li a:hover{text-decoration: none}
 .naver-b-icon {
   margin-left:15px;
   text-indent:-9999px;
-  background-image:image-url('btn_naver.png');
+  background-image:url('btn_naver.png');
   background-position:center center;
 }
 .apple-b-icon {
   text-indent:-9999px;
   margin-left:15px;
-  background-image:image-url('btn_apple.svg');
+  background-image:url('btn_apple.svg');
   background-position:center center;
   background-color:#000;
   background-repeat: no-repeat;
@@ -428,7 +485,7 @@ aside nav ul li a:hover{text-decoration: none}
   text-indent:-9999px;
   margin-left:15px;
   background-color:#fff;
-  background-image:image-url('btn_google.png');
+  background-image:url('btn_google.png');
   background-position:center center;
   background-repeat:no-repeat;
 }
@@ -437,7 +494,7 @@ aside nav ul li a:hover{text-decoration: none}
   text-indent:-9999px;
   margin-left:15px;
   background-color:#fff;
-  background-image:image-url('btn_facebook.png');
+  background-image:url('btn_facebook.png');
   background-position:center center;
   background-repeat:no-repeat;
 }
@@ -446,7 +503,7 @@ aside nav ul li a:hover{text-decoration: none}
   text-indent:-9999px;
   margin-left:15px;
   background-color:#fff;
-  background-image:image-url('btn_twitter.png');
+  background-image:url('btn_twitter.png');
   background-position:center center;
   background-repeat:no-repeat;
 }
@@ -557,6 +614,8 @@ aside nav ul li a:hover{text-decoration: none}
 #login-page #mom {padding-top:0;padding-bottom:0;margin-top:-6em;margin-bottom:0;min-height:0}
 #login-page #main {padding-top:6em;padding-bottom:0}
 #login-page .sub-main {padding-top:1em;padding-bottom:1em}
+#login-page #mom:has(.auth-box) {margin-top:0}
+#login-page #mom:has(.auth-box) #main {padding-top:0}
 
 
 #communities .question a:before,#communities .answer a:before {display:inline-block;border-radius: 10px;font-size:15px;color:#fff;width:20px;height:20px;margin-right:10px;line-height:120%;text-align: center;vertical-align: middle}
@@ -577,6 +636,7 @@ aside nav ul li a:hover{text-decoration: none}
 @media (max-width: 767px) {
   header {position: fixed;top:0;left:0;width:100%}
   #mom {padding-top:8rem}
+  #login-page #mom:has(.auth-box) {padding-top:4.5em}
   #main-menu h1 {margin-top:10px;margin-bottom:10px}
   #admin-info img {display:none}
   .media figure img {width:100px}
@@ -593,13 +653,12 @@ aside nav ul li a:hover{text-decoration: none}
 }
 
 @media (max-width: 991px) {
-  header h1 a {margin:0;height:40px;text-align:left;background-image: image_url('logo-mobile.png');line-height:40px;font-size:22px;text-indent:55px}
+  header h1 a {margin:0;height:40px;text-align:left;background-image: url('logo-mobile.png');line-height:40px;font-size:22px;text-indent:55px}
   #show-ad h2, #show-company h2 {margin-bottom:5px}
   .ad-add-button {position: fixed;margin-right:0.5rem;z-index:6;text-align: center;background: none;border:none;bottom:10rem;right:5px}
   .ad-add-button:before {content: '+';font-size:30px;font-weight:bold;line-height:100%;background-color:$header_light_background;display:block;color:$point-font-color;padding:10px;margin:0 auto;height:50px;width:50px;border-radius: 50px}
   .ad-add-button span {display:block;text-align: center;color:#333}
   .ad-add-button:hover,.ad-add-button:active,  .ad-add-button:focus {text-decoration: none !important;background:none !important;border:none !important;}
-  .google-b-icon {display:none}
   #sl_login_form .text-right {text-align: left !important;}
   #review-slide .swiper-button-next, #review-slide .swiper-button-prev,#speciality-slide .swiper-button-next,#speciality-slide .swiper-button-prev,#slides .swiper-button-prev, #slides .swiper-button-next {display:none}
   #mobile-menu-close {display:block;margin: 10px;text-align: right;color:#333}
@@ -622,6 +681,7 @@ aside nav ul li a:hover{text-decoration: none}
   #login-page #mom {margin-top:-4.5em}
   #login-page #main {padding-top:5.5em;padding-bottom:0}
   #login-page .login-box h2 {visibility: hidden}
+  .auth-box {margin:1rem auto;padding:1.5rem 1.25rem}
 }
 
 @media (min-width: 992px) {
@@ -981,6 +1041,8 @@ aside nav ul li a:hover{text-decoration: none}
 }
 
 @include color-mode(dark) {
+  .auth-box {background-color:var(--bs-secondary-bg)}
+  .auth-box .form-control {background-color:var(--bs-body-bg)}
   body {
     color: var(--bs-body-color);
     background-color: var(--bs-body-bg);

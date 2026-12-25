@@ -61,7 +61,7 @@
                   <%= link_to t(:exists),new_admin_answer_path(question_id: question),class: 'text-success'  %>
                 <% end %>
               </td>
-              <td class="text-right"><%= question.impressionist_count(:filter => :ip_address) %></td>
+              <td class="text-right"><%= question.view_count %></td>
               <td class="text-right"><%= I18n.l question.created_at.to_date, :format => :long %></td>
               <% if can?(:update, notice) or can?(:delete, notice) %>
                 <td class="text-right">

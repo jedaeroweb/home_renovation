@@ -1,4 +1,4 @@
-![Rails](https://img.shields.io/badge/Rails-7-red)
+![Rails](https://img.shields.io/badge/Rails-8.1-red)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Template](https://img.shields.io/badge/Template-Repository-blue)
 
@@ -52,8 +52,8 @@ http://localhost:3000
 
 ## 📌 Server Requirements
 
-[Rails](http://rubyonrails.org/) version 7 or newer is recommended.
-> Rails 7 이상 환경을 권장합니다.
+[Rails](http://rubyonrails.org/) version 8.1 or newer is recommended.
+> Rails 8.1 이상 환경을 권장합니다.
 
 ## 🛠 Tech Stack
 

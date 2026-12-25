@@ -1,12 +1,15 @@
-<h2>Forgot your password?</h2>
-
-<%= form_for(resource, :as => resource_name, :url => password_path(resource_name), :html => { :method => :post }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-
-  <div><%= f.label :email %><br />
-  <%= f.email_field :email, :autofocus => true %></div>
-
-  <div><%= f.submit "Send me reset password instructions" %></div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+<div class="container">
+  <section class="auth-box">
+    <h2><%= t('authentication.views.forgot_password') %></h2>
+    <%= render 'layouts/notice' %>
+    <%= form_with url: user_password_path, scope: :user do |f| %>
+      <div class="auth-field">
+        <%= f.label :email, t(:email) %>
+        <%= f.email_field :email, class: 'form-control form-control-lg', required: true, autofocus: true %>
+      </div>
+      <div class="d-grid gap-2 mt-3">
+        <%= f.submit t('authentication.views.send_reset_password'), class: 'btn btn-primary btn-lg' %>
+      </div>
+    <% end %>
+  </section>
+</div>

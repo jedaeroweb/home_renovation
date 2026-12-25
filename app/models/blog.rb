@@ -1,5 +1,5 @@
 class Blog < ApplicationRecord
-  is_impressionable
+  include Impressionable
   #acts_as_taggable
   #ActsAsTaggableOn.delimiter = ','
   #ActsAsTaggableOn.force_lowercase = true

@@ -44,7 +44,7 @@
                     <%= image_tag 'none.gif', width:50, height:50,class: 'figure-img img-fluid rounded' %>
                 <% end %>
               </td>
-              <td class="text-right"><%= company.impressionist_count(:filter => :ip_address) %></td>
+              <td class="text-right"><%= company.view_count %></td>
               <td class="text-right text-secondary"><%= I18n.l company.created_at.to_date, :format => :long %></td>
             </tr>
           <% end %>

@@ -34,7 +34,7 @@
             <% @ads.each do |ad| %>
               <tr>
                 <td><%= link_to ad.title, ad %></td>
-                <td class="text-right"><%= ad.impressionist_count(:filter => :ip_address) %></td>
+                <td class="text-right"><%= ad.view_count %></td>
                 <td class="text-right"><%= ad.biddings_count %></td>
                 <td class="text-right text-secondary d-none d-lg-table-cell"><%= I18n.l ad.created_at.to_date, :format => :long %></td>
               </tr>

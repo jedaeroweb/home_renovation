@@ -1,7 +1,7 @@
 class UsersController < ApplicationController
-  before_action :authenticate_user!, only: [:index, :edit, :my]
+  before_action :authenticate_user!, only: [:index, :my]
   load_and_authorize_resource
-  before_action :set_user, only: [:index, :edit, :my]
+  before_action :set_user, only: [:index, :my]
 
   # GET /Users
   # GET /Users.json

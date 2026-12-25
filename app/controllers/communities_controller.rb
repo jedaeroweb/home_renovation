@@ -1,5 +1,4 @@
 class CommunitiesController < ApplicationController
-  impressionist :actions => [:show]
 
   # GET /communities
   # GET /communities.json

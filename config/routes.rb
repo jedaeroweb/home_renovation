@@ -19,7 +19,6 @@ Rails.application.routes.draw do
   resources :faqs
   resources :simulations
   resources :simulation_materials
-  resources :slides
   resources :portfolios
   resources :reservations
   resources :user_simulation_materials
@@ -56,16 +55,29 @@ Rails.application.routes.draw do
   get 'shares', :to=>'shares#index', as: 'shares'
   post 'biddings/accept/:id', to: 'biddings#accept', as: 'bidding_accept'
 
+  # 사용자 인증
+  scope 'users', module: 'users' do
+    get 'login', to: 'sessions#new', as: 'new_user_session'
+    post 'login', to: 'sessions#create', as: 'user_session'
+    get 'logout', to: 'sessions#destroy', as: 'destroy_user_session'
 
-  devise_for :users, :controllers => { :omniauth_callbacks => 'users/omniauth_callbacks', :sessions => "users/sessions", :registrations => "users/registrations", :passwords => "users/passwords" }, :path_names => { :sign_up => 'new', :sign_in => 'login', :sign_out => 'logout' } do
-    get 'login', :to => 'users::Sessions#new'
-    get 'logout', :to=> 'users::Sessions#destroy'
+    resource :password, only: [:new, :create, :edit, :update], as: 'user_password'
+    resource :confirmation, only: [:new, :create, :show], as: 'user_confirmation'
+    resource :registration, only: [:new, :create, :edit, :update, :destroy], path: '', as: 'user_registration'
+
+    [:naver, :facebook, :twitter, :apple, :google_oauth2].each do |provider|
+      post "auth/#{provider}", to: 'omniauth_callbacks#passthru', as: "user_#{provider}_omniauth_authorize"
+      match "auth/#{provider}/callback", to: "omniauth_callbacks##{provider}", via: [:get, :post], as: "user_#{provider}_omniauth_callback"
+    end
   end
 
-  devise_for :admins, :controllers => {  :sessions => "admins/sessions",:registrations => "admins/registrations" }, :path_names =>  {:sign_up=>'complete',:sign_in => 'login', :sign_out => 'logout'} do
-    get 'edit', :to => 'admins::Registrations#edit'
-    get 'login', :to => 'admins::Sessions#new'
-    get 'logout', :to=> 'admins::Sessions#destroy'
+  # 관리자 인증
+  scope 'admins', module: 'admins' do
+    get 'login', to: 'sessions#new', as: 'new_admin_session'
+    post 'login', to: 'sessions#create', as: 'admin_session'
+    get 'logout', to: 'sessions#destroy', as: 'destroy_admin_session'
+
+    resource :registration, only: [:edit, :update], path: '', as: 'admin_registration'
   end
 
   # 관리자
@@ -86,7 +98,6 @@ Rails.application.routes.draw do
     resources :contacts
     resources :charge_points
     resources :users
-    resources :user_pictures
     resources :user_point_logs
     resources :product_categories
     resources :products
@@ -99,7 +110,6 @@ Rails.application.routes.draw do
     resources :faqs
     resources :companies
     resources :materials
-    resources :site_settings
     resources :reservations
     resources :simulation_categories
     resources :simulations
@@ -110,7 +120,6 @@ Rails.application.routes.draw do
     resources :settings
     resources :payments
     resources :questions
-    resources :requests
     resources :reviews
     resources :portfolios
   end

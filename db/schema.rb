@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2023_01_14_002146) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_000001) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -167,10 +167,19 @@ ActiveRecord::Schema[7.1].define(version: 2023_01_14_002146) do
     t.index ["admin_id"], name: "index_admin_pictures_on_admin_id"
   end
 
+  create_table "admin_sessions", force: :cascade do |t|
+    t.integer "admin_id", null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["admin_id"], name: "index_admin_sessions_on_admin_id"
+  end
+
   create_table "admins", force: :cascade do |t|
     t.string "email", limit: 100, null: false
     t.string "name", limit: 100, null: false
-    t.string "encrypted_password", limit: 60, null: false
+    t.string "password_digest", limit: 60, null: false
     t.datetime "remember_created_at", precision: nil
     t.integer "sign_in_count", default: 0
     t.datetime "current_sign_in_at", precision: nil
@@ -706,6 +715,15 @@ ActiveRecord::Schema[7.1].define(version: 2023_01_14_002146) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "sessions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
   create_table "settings", force: :cascade do |t|
     t.string "scroll_title", limit: 160, null: false
     t.boolean "enable", default: true, null: false
@@ -998,7 +1016,7 @@ ActiveRecord::Schema[7.1].define(version: 2023_01_14_002146) do
   create_table "users", force: :cascade do |t|
     t.string "email", limit: 100, null: false
     t.string "name"
-    t.string "encrypted_password", limit: 60, null: false
+    t.string "password_digest", limit: 60, null: false
     t.datetime "remember_created_at", precision: nil
     t.integer "sign_in_count", default: 0
     t.datetime "current_sign_in_at", precision: nil

@@ -58,7 +58,7 @@
                   <%= t(:not_insert) %>
                 <% end %>
               </td>
-              <td class="text-right"><%= portfolio.impressionist_count(:filter => :ip_address) %></td>
+              <td class="text-right"><%= portfolio.view_count %></td>
               <td class="text-right"><%= I18n.l portfolio.created_at.to_date, :format => :long %></td>
               <% if can?(:update, portfolio) or can?(:delete, portfolio) %>
                 <td class="text-right">

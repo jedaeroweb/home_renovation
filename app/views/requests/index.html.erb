@@ -42,7 +42,7 @@
                 <td><%=request.request_category.title %></td>
                 <% end %>
                 <td><%= link_to request.title, request %></td>
-                <td class="text-right"><%= request.impressionist_count(:filter => :ip_address) %></td>
+                <td class="text-right"><%= request.view_count %></td>
                 <td class="text-right text-secondary d-none d-lg-table-cell"><%= I18n.l request.created_at.to_date, :format => :long %></td>
               </tr>
             <% end %>

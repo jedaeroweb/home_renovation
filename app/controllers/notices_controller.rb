@@ -1,5 +1,5 @@
 class NoticesController < ApplicationController
-  impressionist :actions => [:show]
+  track_impressions
   before_action :set_notice, only: [:show]
 
 

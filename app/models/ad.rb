@@ -1,5 +1,5 @@
 class Ad < ApplicationRecord
-  is_impressionable
+  include Impressionable
   belongs_to :ad_category, counter_cache: true
   belongs_to :address, counter_cache: true
   belongs_to :user, counter_cache: true

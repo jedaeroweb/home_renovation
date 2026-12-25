@@ -1,4 +1,5 @@
 class BlogsController < ApplicationController
+  track_impressions
   before_action :authenticate_user!, :except => [:index,:show]
   before_action :set_blog, only: [:show, :edit, :update, :destroy]
 

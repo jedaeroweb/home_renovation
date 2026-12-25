@@ -1,72 +1,72 @@
+<%
+  input_class = ->(attribute) { ['form-control form-control-lg', ('is-invalid' if @user.errors.include?(attribute))] }
+  # 입력칸 아래에 표시되지 않는 오류
+  other_errors = @user.errors.reject { |error| [:email, :password, :password_confirmation, :phone, :name].include?(error.attribute) }
+%>
 <div class="container">
-  <div class="row">
-    <section class="col-12 col-lg-8 col-xl-7 col-xxl-6" style="margin-left:auto;margin-right:auto">
-        <%=render 'users/sns' %>
-      <div class="row">
-        <div class="col-12">
-      <%= form_for(resource, :as => resource_name, :url => registration_path(resource_name), :html => { :method => :post, :style => 'margin-top:3rem' }) do |f| %>
-            <% if resource.errors.any? %>
-              <div id="error_explanation" class="alert alert-danger">
-                <a href="#" class="close" data-dismiss="alert">&times;</a>
-                <h2><%= pluralize(resource.errors.count, "개의 문제") %>로 진행할 수 없습니다.</h2>
-                <ul>
-                  <% resource.errors.full_messages.each do |msg| %>
-                    <li>
-                      <%= msg %>
-                    </li>
-                  <% end %>
-                </ul>
-              </div>
-            <% end %>
-            <article>
-          <h3>로그인 정보(필수입력)</h3>
-          <div class="card">
-            <div class="card-body">
-              <div class="form-group col-12">
-                <%= f.label :email %>
-                <%= f.email_field :email, :class => "form-control form-control-lg" %>
-              </div>
-              <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-                <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
-              <% end %>
-              <div class="form-group col-12">
-                <%= f.label :password %>
-                <%= f.password_field :password, :class => "form-control form-control-lg", :autocomplete => "off" %>
-              </div>
-              <div class="form-group col-12">
-                <%= f.label :password_confirmation %>
-                <%= f.password_field :password_confirmation, :class => "form-control form-control-lg" %>
-              </div>
-              <div class="form-group col-12">
-                <%= f.label :phone %>
-                <%= f.text_field :phone, :class => "form-control form-control-lg" %>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article>
-          <h3>회원 정보(선택입력)</h3>
-          <div class="card">
-            <div class="card-body">
-              <div class="form-group col-12">
-                <%= f.label :name %>
-                <%= f.text_field :name, :class => "form-control form-control-lg" %>
-              </div>
-              <div class="form-group col-12">
-                <%= f.fields_for :user_pictures,resource.build_user_picture do |pp| %>
-                  <%= pp.label :picture %>
-                  <%= pp.file_field :picture, :class => "form-control-file",accept: "image/*" %>
-                <% end %>
-              </div>
-            </div>
-          </div>
-        </article>
-            <div class="form-actions d-grid gap-2">
-              <%= f.submit value: t(:membership),:class => "btn btn-lg btn-block btn-primary", :'data-toggle' => "tooltip", :'data-placement' => "top", :title => t(:membership) %>
-            </div>
-      <% end %>
+  <section class="auth-box auth-box-wide">
+    <h2><%= t(:new_user) %></h2>
+    <%= render 'layouts/notice' %>
+
+    <% if @user.errors.any? %>
+      <div id="error_explanation" class="alert alert-danger" role="alert">
+        <p><%= t('authentication.views.check_errors') %></p>
+        <% other_errors.each do |error| %>
+          <p><%= error.full_message %></p>
+        <% end %>
       </div>
-      </div>
-    </section>
-  </div>
+    <% end %>
+
+    <%= render 'users/sns', title: t('authentication.views.sns_sign_up') %>
+    <div class="auth-divider"><span><%= t('authentication.views.or_email') %></span></div>
+
+    <%= form_for(@user, as: :user, url: user_registration_path, method: :post) do |f| %>
+      <fieldset>
+        <h3><%= t('authentication.views.required_info') %></h3>
+        <div class="auth-field">
+          <%= f.label :email, t(:email) %>
+          <%= f.email_field :email, class: input_class.(:email), required: true, autocomplete: 'email', placeholder: 'name@example.com' %>
+          <%= render 'users/registrations/field_error', user: @user, attribute: :email %>
+        </div>
+        <div class="row">
+          <div class="auth-field col-sm-6">
+            <%= f.label :password %>
+            <%= f.password_field :password, class: input_class.(:password), required: true, minlength: 6, autocomplete: 'new-password', placeholder: t('authentication.views.password_hint') %>
+            <%= render 'users/registrations/field_error', user: @user, attribute: :password %>
+          </div>
+          <div class="auth-field col-sm-6">
+            <%= f.label :password_confirmation, t('authentication.views.password_confirmation') %>
+            <%= f.password_field :password_confirmation, class: input_class.(:password_confirmation), required: true, autocomplete: 'new-password' %>
+            <%= render 'users/registrations/field_error', user: @user, attribute: :password_confirmation %>
+          </div>
+        </div>
+        <div class="auth-field">
+          <%= f.label :phone %>
+          <%= f.telephone_field :phone, class: input_class.(:phone), autocomplete: 'tel', placeholder: '010-0000-0000' %>
+          <%= render 'users/registrations/field_error', user: @user, attribute: :phone %>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <h3><%= t('authentication.views.optional_info') %></h3>
+        <div class="auth-field">
+          <%= f.label :name %>
+          <%= f.text_field :name, class: input_class.(:name), autocomplete: 'name' %>
+          <%= render 'users/registrations/field_error', user: @user, attribute: :name %>
+        </div>
+        <%= f.fields_for :user_picture do |pp| %>
+          <div class="auth-field">
+            <%= pp.label :picture, t('authentication.views.profile_picture') %>
+            <%= pp.file_field :picture, class: 'form-control form-control-lg', accept: 'image/*' %>
+          </div>
+        <% end %>
+      </fieldset>
+
+      <%= f.submit t(:membership), class: 'btn btn-primary btn-lg w-100' %>
+    <% end %>
+
+    <div class="auth-links">
+      <p><%= t('authentication.views.have_account') %> <%= link_to t(:login), new_user_session_path %></p>
+    </div>
+  </section>
 </div>

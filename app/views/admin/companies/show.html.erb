@@ -36,7 +36,7 @@
             <dt>업무시간</dt>
             <dd><%=@company.start_time.to_time.strftime("%I'") %> ~ <%=@company.end_time.to_time.strftime("%I'") %></dd>
             <dt><%=t(:view_count) %></dt>
-            <dd><%=@company.impressionist_count(:filter=>:ip_address) %></dd>
+            <dd><%=@company.view_count %></dd>
             <dt><%=t(:orders_count,scope: [:activerecord,:attributes,:company]) %></dt>
             <dd><%=@company_accept_bidding.to_i %>건</dd>
             <dt><%= t(:created_at, scope: [:activerecord, :attributes, :company]) %></dt>

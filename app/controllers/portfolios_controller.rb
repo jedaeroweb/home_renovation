@@ -1,4 +1,5 @@
 class PortfoliosController < ApplicationController
+  track_impressions
   before_action :authenticate_user!, :except => [:index,:show]
   before_action :set_portfolio, only: [:show, :edit, :update, :destroy]
 

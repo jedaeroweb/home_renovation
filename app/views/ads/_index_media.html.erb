@@ -39,7 +39,7 @@
     <p>
       <span><%=ad.speciality.title %></span> | <span><%=ad.address.title %></span>
     </p>
-    <p><%= number_to_currency ad.budget %> | <%=t(:view_count) %> : <%=ad.impressionist_count(:filter=>:ip_address) %></p>
+    <p><%= number_to_currency ad.budget %> | <%=t(:view_count) %> : <%=ad.view_count %></p>
   </div>
   </div>
 </article>

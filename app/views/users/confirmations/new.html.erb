@@ -1,14 +1,15 @@
 <div class="container">
-  <div class="row">
-    <section class="col-12 col-lg-8 col-xl-7 col-xxl-6 login-box">
-<%= form_for(resource, :as => resource_name, :url => confirmation_path(resource_name), :html => { :method => :post }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-
-  <div><%= f.label :email %><br />
-  <%= f.email_field :email, :autofocus => true %></div>
-
-  <div><%= f.submit "Resend confirmation instructions" %></div>
-<% end %>
-    </section>
-  </div>
+  <section class="auth-box">
+    <h2><%= t('authentication.views.resend_confirmation') %></h2>
+    <%= render 'layouts/notice' %>
+    <%= form_with url: user_confirmation_path, scope: :user do |f| %>
+      <div class="auth-field">
+        <%= f.label :email, t(:email) %>
+        <%= f.email_field :email, class: 'form-control form-control-lg', required: true, autofocus: true %>
+      </div>
+      <div class="d-grid gap-2 mt-3">
+        <%= f.submit t('authentication.views.resend_confirmation'), class: 'btn btn-primary btn-lg' %>
+      </div>
+    <% end %>
+  </section>
 </div>

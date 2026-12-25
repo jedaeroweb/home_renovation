@@ -46,7 +46,7 @@
             <span><%= number_to_currency (certain_price) %></span>
         </dd>
         <dt><%=t(:view_count) %></dt>
-        <dd><%=@product.impressionist_count(:filter=>:ip_address) %></dd>
+        <dd><%=@product.view_count %></dd>
         <%= form.fields_for :order_products,@order.order_products.build do |op| %>
           <%=op.hidden_field :product_id, value: @product.id %>
         <dt><%= t(:quantity, scope: [:activerecord, :attributes, :order_product]) %></dt>

@@ -1,4 +1,5 @@
 class Reservation < ApplicationRecord
+  include Impressionable
   belongs_to :user, optional: true
   has_one :reservation_content
 

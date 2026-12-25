@@ -1,4 +1,5 @@
 class ProductsController < ApplicationController
+  track_impressions
   load_and_authorize_resource  except: [:index, :show]
   before_action :set_product, only: [:show, :edit, :update, :destroy]
 

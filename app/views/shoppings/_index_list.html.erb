@@ -28,7 +28,7 @@
               <td><%=product.product_category.title %></td>
               <td><%= link_to product.title, shopping_path(product) %></td>
               <td class="text-right"><%= number_to_currency product.price %></td>
-              <td class="text-right"><%= product.impressionist_count(:filter => :ip_address) %></td>
+              <td class="text-right"><%= product.view_count %></td>
               <td class="text-right text-secondary"><%= I18n.l product.created_at.to_date, :format => :long %></td>
             </tr>
           <% end %>

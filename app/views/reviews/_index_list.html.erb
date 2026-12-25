@@ -28,7 +28,7 @@
               <td><%=display_company_photo(review.company) %>&nbsp;&nbsp;<%= review.company.title.truncate_bytes(16) %></td>
               <td><%= link_to review.title, review %></td>
               <td><%=review.rating %>개</td>
-              <td class="text-right"><%= review.impressionist_count(:filter => :ip_address) %></td>
+              <td class="text-right"><%= review.view_count %></td>
               <td class="text-right text-secondary"><%= I18n.l review.created_at.to_date, :format => :long %></td>
             </tr>
           <% end %>

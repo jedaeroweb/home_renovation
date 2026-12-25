@@ -1,41 +1,45 @@
-module OmniConcern extend ActiveSupport::Concern
+module OmniConcern
+  extend ActiveSupport::Concern
+
+  private
 
   def create
-    auth_params = request.env["omniauth.auth"]
-    provider = AuthenticationProvider.where(:name => auth_params.try(:provider)).first
-    authentication = provider.user_authentications.where(uid: auth_params.uid).first
-    if authentication.respond_to?(:user_id)
-      existing_user = User.where(:id => authentication.user_id).first
-      sign_in_with_existing_authentication(existing_user)
+    auth_params = request.env['omniauth.auth']
+    provider = AuthenticationProvider.find_or_create_by!(name: auth_params.provider)
+    authentication = provider.user_authentications.find_by(uid: auth_params.uid)
+
+    if authentication
+      sign_in_with_omniauth(authentication.user)
+    elsif user_signed_in?
+      connect_social_account(auth_params, provider)
     else
-      if user_signed_in?
-        SocialAccount.get_provider_account(current_user.id, provider.id).first_or_create(user_id: current_user.id, authentication_provider_id: provider.id, token: auth_params.try(:[], "credentials").try(:[], "token"), secret: auth_params.try(:[], "credentials").try(:[], "secret"))
-        redirect_to new_user_registration_url
-      elsif authentication
-        create_authentication_and_sign_in(auth_params, existing_user, provider)
-      else
-        create_user_and_authentication_and_sign_in(auth_params, provider)
-      end
+      sign_up_with_omniauth(auth_params, provider)
     end
   end
 
-  def sign_in_with_existing_authentication(user)
-    sign_in_and_redirect(:user, user)
+  def sign_in_with_omniauth(user)
+    sign_in_user(user)
+    redirect_to after_sign_in_path, status: :see_other
   end
 
-  def create_authentication_and_sign_in(auth_params, user, provider)
-    UserAuthentication.create_from_omniauth(auth_params, user, provider)
-    sign_in_and_redirect(:user, user)
+  def connect_social_account(auth_params, provider)
+    SocialAccount.get_provider_account(current_user.id, provider.id).first_or_create(
+      user_id: current_user.id,
+      authentication_provider_id: provider.id,
+      token: auth_params.dig('credentials', 'token'),
+      secret: auth_params.dig('credentials', 'secret')
+    )
+    redirect_to my_path
   end
 
-  def create_user_and_authentication_and_sign_in(auth_params, provider)
+  def sign_up_with_omniauth(auth_params, provider)
     user = User.create_from_omniauth(auth_params)
-    user.skip_confirmation
-    if user.valid?
-      create_authentication_and_sign_in(auth_params, user, provider)
+
+    if user.persisted?
+      UserAuthentication.create_from_omniauth(auth_params, user, provider)
+      sign_in_with_omniauth(user)
     else
-      flash[:error] = user.errors.full_messages.first
-      redirect_to new_user_registration_url
+      redirect_to new_user_registration_path, alert: user.errors.full_messages.first
     end
   end
 end

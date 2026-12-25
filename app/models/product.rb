@@ -1,5 +1,5 @@
 class Product < ApplicationRecord
-  is_impressionable
+  include Impressionable
   belongs_to :company, counter_cache: true
   belongs_to :product_category, counter_cache: true
   has_many :product_pictures, dependent: :destroy
